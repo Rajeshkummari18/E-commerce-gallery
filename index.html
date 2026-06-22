@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | Premium Product Gallery</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Storefront Layout Wrapper -->
+  <div id="storefront-layout" class="storefront-layout">
+    <!-- Header Section -->
+    <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="logo-accent">A U R A</span>
+        <span class="logo-sub">STUDIO</span>
+      </div>
+
+      <!-- Quick Categories Navigation -->
+      <nav class="header-nav">
+        <button class="nav-link active" data-category="all">All Collection</button>
+        <button class="nav-link" data-category="Electronics">Electronics</button>
+        <button class="nav-link" data-category="Wearables">Wearables</button>
+        <button class="nav-link" data-category="Accessories">Accessories</button>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+
+        <!-- Wishlist Toggle -->
+        <button id="wishlist-toggle-btn" class="icon-btn" aria-label="View Wishlist">
+          <i data-lucide="heart"></i>
+          <span class="badge" id="wishlist-count">0</span>
+        </button>
+
+        <!-- Cart Toggle -->
+        <button id="cart-toggle-btn" class="icon-btn primary-action" aria-label="View Cart">
+          <i data-lucide="shopping-bag"></i>
+          <span class="badge" id="cart-count">0</span>
+        </button>
+
+        <!-- User Auth Widget -->
+        <div id="user-auth-widget" class="user-auth-widget">
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Elevate Your Everyday</h1>
+      <p class="hero-subtitle">Curated essentials designed with meticulous detail and premium craftsmanship.</p>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-content">
+    
+    <!-- Filtering & Sorting Toolbar -->
+    <div class="toolbar">
+      <div class="search-box">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search premium catalog...">
+      </div>
+
+      <div class="toolbar-controls">
+        <!-- Filter Toggle (Mobile) -->
+        <button id="mobile-filter-btn" class="btn outline-btn">
+          <i data-lucide="sliders-horizontal"></i> Filters
+        </button>
+
+        <div class="sort-selector">
+          <label for="sort-select">Sort By</label>
+          <select id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-layout">
+      <!-- Sidebar Filters (Desktop) -->
+      <aside class="sidebar-filters" id="sidebar-filters">
+        <div class="filter-header">
+          <h3>Filter Catalog</h3>
+          <button id="close-filters-btn" class="icon-btn mobile-only"><i data-lucide="x"></i></button>
+        </div>
+
+        <!-- Category -->
+        <div class="filter-group">
+          <h4 class="filter-title">Category</h4>
+          <div class="filter-options">
+            <label class="checkbox-container">
+              <input type="checkbox" class="category-checkbox" value="Electronics">
+              <span class="checkmark"></span> Electronics
+            </label>
+            <label class="checkbox-container">
+              <input type="checkbox" class="category-checkbox" value="Wearables">
+              <span class="checkmark"></span> Wearables
+            </label>
+            <label class="checkbox-container">
+              <input type="checkbox" class="category-checkbox" value="Accessories">
+              <span class="checkmark"></span> Accessories
+            </label>
+            <label class="checkbox-container">
+              <input type="checkbox" class="category-checkbox" value="Fitness">
+              <span class="checkmark"></span> Fitness
+            </label>
+            <label class="checkbox-container">
+              <input type="checkbox" class="category-checkbox" value="Home">
+              <span class="checkmark"></span> Home Products
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Range Slider -->
+        <div class="filter-group">
+          <h4 class="filter-title">Price Range</h4>
+          <div class="price-slider-container">
+            <input type="range" id="price-range" min="0" max="400" value="400" class="slider">
+            <div class="price-values">
+              <span>$0</span>
+              <span id="price-max-display">$400</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stock Status -->
+        <div class="filter-group">
+          <h4 class="filter-title">Availability</h4>
+          <label class="checkbox-container">
+            <input type="checkbox" id="instock-checkbox">
+            <span class="checkmark"></span> In Stock Only
+          </label>
+        </div>
+
+        <!-- Reset Button -->
+        <button id="reset-filters-btn" class="btn outline-btn full-width">
+          <i data-lucide="rotate-ccw"></i> Reset Filters
+        </button>
+      </aside>
+
+      <!-- Product Grid -->
+      <section class="products-section">
+        <!-- Filter Summary Tags -->
+        <div class="active-filters-summary" id="active-filters-summary"></div>
+
+        <!-- Products Grid Container -->
+        <div class="products-grid" id="products-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+
+        <!-- Skeleton Loaders (Hidden by default, displayed during load simulation) -->
+        <div class="products-grid" id="skeleton-grid" style="display: none;">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickview-modal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modal-close"><i data-lucide="x"></i></button>
+      <div class="modal-content">
+        <!-- Left: Image Gallery -->
+        <div class="modal-gallery">
+          <div class="main-preview-container">
+            <img src="" alt="Product Preview" id="modal-main-img">
+          </div>
+          <div class="thumbnail-row" id="modal-thumbnails">
+            <!-- Clickable thumbnails -->
+          </div>
+        </div>
+
+        <!-- Right: Specs and Info -->
+        <div class="modal-details">
+          <div class="modal-brand" id="modal-brand">Brand</div>
+          <h2 class="modal-title" id="modal-title">Product Name</h2>
+          
+          <div class="modal-rating-row">
+            <div class="stars-display" id="modal-stars"></div>
+            <span class="rating-count" id="modal-reviews-count">(0 reviews)</span>
+          </div>
+
+          <div class="modal-price-row">
+            <span class="current-price" id="modal-price">$0.00</span>
+            <span class="original-price" id="modal-original-price">$0.00</span>
+          </div>
+
+          <p class="modal-desc" id="modal-desc">Short description</p>
+
+          <!-- Swatches / Specifications selection -->
+          <div class="modal-customizers">
+            <!-- Colors -->
+            <div class="customizer-group" id="modal-colors-group">
+              <label class="customizer-label">Select Color</label>
+              <div class="color-swatches" id="modal-colors">
+                <!-- Color dots -->
+              </div>
+            </div>
+
+            <!-- Sizes/Specs -->
+            <div class="customizer-group" id="modal-sizes-group">
+              <label class="customizer-label" id="modal-sizes-label">Select Variant</label>
+              <div class="size-selectors" id="modal-sizes">
+                <!-- Size pills -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Features List -->
+          <div class="modal-features">
+            <h4>Key Features</h4>
+            <ul id="modal-features-list"></ul>
+          </div>
+
+          <!-- Specs Table -->
+          <div class="modal-specs">
+            <button class="specs-toggle-btn" id="specs-toggle">
+              <span>Technical Specifications</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="specs-table-container collapsed" id="specs-table-container">
+              <table class="specs-table" id="modal-specs-table"></table>
+            </div>
+          </div>
+
+          <!-- Add to Cart Panel -->
+          <div class="modal-actions-panel">
+            <div class="quantity-picker">
+              <button class="qty-btn" id="qty-minus" aria-label="Decrease Quantity"><i data-lucide="minus"></i></button>
+              <span id="qty-val">1</span>
+              <button class="qty-btn" id="qty-plus" aria-label="Increase Quantity"><i data-lucide="plus"></i></button>
+            </div>
+            <button class="btn primary-btn flex-grow" id="modal-add-to-cart-btn">
+              <i data-lucide="shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Side Drawer -->
+  <div class="drawer-backdrop" id="cart-drawer">
+    <div class="drawer-panel right-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title-row">
+          <i data-lucide="shopping-bag"></i>
+          <h2>Your Cart</h2>
+          <span class="pill-badge" id="cart-drawer-count">0 items</span>
+        </div>
+        <button class="icon-btn close-drawer-btn" id="cart-drawer-close"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="drawer-body" id="cart-drawer-body">
+        <!-- Dynamic Cart Items -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row shipping-row">
+          <span>Shipping</span>
+          <span id="cart-shipping">Calculated next</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+
+        <button class="btn primary-btn full-width checkout-btn" id="checkout-btn">
+          <span>Proceed to Checkout</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="drawer-backdrop" id="wishlist-drawer">
+    <div class="drawer-panel right-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title-row">
+          <i data-lucide="heart" class="heart-icon-filled"></i>
+          <h2>My Wishlist</h2>
+        </div>
+        <button class="icon-btn close-drawer-btn" id="wishlist-drawer-close"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="drawer-body" id="wishlist-drawer-body">
+        <!-- Dynamic Wishlist Items -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison Bottom Drawer -->
+  <div class="comparison-bar" id="comparison-bar">
+    <div class="comparison-bar-container">
+      <div class="comparison-items-strip" id="compare-thumbnails">
+        <!-- Thumbnails of items marked for comparison -->
+      </div>
+      <div class="comparison-actions">
+        <button class="btn outline-btn" id="clear-compare-btn">Clear All</button>
+        <button class="btn primary-btn" id="compare-now-btn">
+          Compare Selected (<span id="compare-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison Modal -->
+  <div class="modal-backdrop" id="compare-modal">
+    <div class="modal-container compare-modal-container">
+      <button class="modal-close-btn" id="compare-modal-close"><i data-lucide="x"></i></button>
+      <div class="compare-modal-content">
+        <h2 class="compare-modal-title">Product Comparison</h2>
+        <div class="compare-table-wrapper">
+          <table class="compare-table" id="compare-table">
+            <!-- Dynamically injected table -->
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div> <!-- End Storefront Layout Wrapper -->
+
+  <!-- Full Page Login Layout -->
+  <div id="login-page-layout" class="login-page-layout">
+    <div class="login-page-card">
+      <div class="auth-modal-content">
+        <div class="auth-header">
+          <div class="logo-area" style="align-items: center; margin-bottom: 20px;">
+            <span class="logo-accent" style="font-size: 28px;">A U R A</span>
+            <span class="logo-sub" style="font-size: 11px;">STUDIO</span>
+          </div>
+          <h2>Sign In to Aura</h2>
+          <p>Please log in with your credentials to access the gallery</p>
+        </div>
+        <form id="login-page-form" class="auth-form">
+          <div class="form-group">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" required placeholder="name@domain.com" autocomplete="email" value="rajesh16rpl@gmail.com">
+          </div>
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <input type="password" id="auth-password" required placeholder="••••••••" autocomplete="current-password" value="rajesh1813">
+          </div>
+          <button type="submit" class="btn primary-btn full-width auth-submit-btn" id="auth-submit-btn">Sign In</button>
+        </form>
+        <div class="auth-divider">
+          <span>or continue with</span>
+        </div>
+        <div class="social-login-row">
+          <button class="btn outline-btn social-btn" id="google-login-btn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right:6px;">
+              <path d="M12.24 10.285V13.4h6.887c-.648 2.41-2.519 4.19-5.136 4.19a5.71 5.71 0 0 1-5.71-5.71 5.71 5.71 0 0 1 5.71-5.71c2.35 0 4.29 1.51 5.08 3.59l2.86-2.22c-1.84-3.52-5.46-5.96-9.69-5.96-5.965 0-10.8 4.835-10.8 10.8s4.835 10.8 10.8 10.8c5.44 0 9.87-3.9 10.68-9h-10.68z"/>
+            </svg>
+            Google
+          </button>
+          <button class="btn outline-btn social-btn" id="github-login-btn" type="button">
+            <i data-lucide="github" style="margin-right:6px; width:16px; height:16px;"></i>
+            GitHub
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <!-- Local Script References -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
